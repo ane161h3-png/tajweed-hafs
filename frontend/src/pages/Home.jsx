@@ -7,6 +7,7 @@ import { stats as srsStats } from '../features/quiz/srs'
 import { openGlobalSearch } from '../features/search/GlobalSearch'
 import Icon from '../components/Icon'
 import TileArt from '../components/TileArt'
+import { StarPattern } from '../components/ui'
 import { arabicNumber } from '../lib/api'
 import InstallCard from '../components/InstallCard'
 import ShareButton from '../components/ShareButton'
@@ -54,34 +55,16 @@ function greeting(h) {
   return 'مساء الخير'
 }
 
-/** نقش هندسي (نجمة ثمانية) يتكرر خلفيةً للبطاقة العلوية */
-function Pattern() {
-  return (
-    <svg className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.09]" aria-hidden="true">
-      <defs>
-        <pattern id="home-star" width="56" height="56" patternUnits="userSpaceOnUse">
-          <g fill="none" stroke="#fff" strokeWidth="1.2" transform="translate(28 28)">
-            <rect x="-13" y="-13" width="26" height="26" />
-            <rect x="-13" y="-13" width="26" height="26" transform="rotate(45)" />
-            <circle r="5" />
-          </g>
-        </pattern>
-      </defs>
-      <rect width="100%" height="100%" fill="url(#home-star)" />
-    </svg>
-  )
-}
-
 function Hero({ now }) {
   const hijri = fmt('ar-SA-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' }, now)
   const greg = fmt('ar-IQ', { weekday: 'long', day: 'numeric', month: 'long' }, now)
   return (
     <section className="relative overflow-hidden rounded-3xl bg-gradient-to-bl from-[#1d6b52] via-[#124634] to-[#0b2c21] px-5 pb-5 pt-6 text-white shadow-lg sm:px-7">
-      <Pattern />
+      <StarPattern id="home-star" />
       <div className="relative flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-sm text-white/70">{greeting(now.getHours())}</p>
-          <h1 className="text-2xl font-bold sm:text-3xl">رحلتك في التجويد</h1>
+          <h1 className="no-mark text-2xl font-bold sm:text-3xl">رحلتك في التجويد</h1>
           <p className="mt-0.5 text-sm text-white/75">
             {hijri}
             {hijri && greg && ' · '}

@@ -259,6 +259,7 @@ export function SpecificMakharij() {
 function LettersGridBody({ d, base, title }) {
   const [q, setQ] = useState('')
   const mk = Object.fromEntries(d.makharij.map((m) => [m.id, m.name]))
+  const gen = Object.fromEntries(d.makharij.map((m) => [m.id, m.general]))
   const match = makeMatcher(q)
   const shown = d.letters.filter((l) => match(l.char, l.name, l.laqab, mk[l.makhraj]))
   return (
@@ -267,18 +268,31 @@ function LettersGridBody({ d, base, title }) {
       <p className="mb-3 text-sm text-muted">اضغط حرفاً لترى مخرجه متحركاً وصفاته.</p>
       <FilterBox className="mb-4" value={q} onChange={setQ} placeholder="ابحث عن حرف: ض، الصاد، الحلقية، الشفتان…" label="تصفية الحروف" count={shown.length} total={d.letters.length} />
       {shown.length === 0 && <p className="rounded-xl border border-dashed border-line p-6 text-center text-muted">لا حرف مطابق.</p>}
+      <ul className="mb-3 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted" aria-label="ألوان المخارج العامة">
+        {d.general.map((g) => (
+          <li key={g.id} className="flex items-center gap-1.5">
+            <span className="size-2.5 rounded-full" style={{ background: `var(--mk-${g.id})` }} />
+            {g.name}
+          </li>
+        ))}
+      </ul>
       <ul className="grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-8">
-        {shown.map((l) => (
-              <li key={l.id}>
-                <Link
-                  to={`${base}/${l.id}`}
-                  className="flex flex-col items-center rounded-xl border border-line bg-surface py-2 hover:border-accent hover:bg-accent-soft"
-                >
-                  <span className="glyph h-14 text-3xl">{l.char}</span>
-                  <span className="text-[11px] text-muted">{l.name}</span>
-                </Link>
-              </li>
-            ))}
+        {shown.map((l) => {
+          const g = gen[l.makhraj]
+          return (
+            <li key={l.id}>
+              <Link
+                to={`${base}/${l.id}`}
+                className="relative flex flex-col items-center overflow-hidden rounded-2xl border border-line bg-surface pb-2 pt-1.5 shadow-[var(--shadow-1)] transition hover:-translate-y-0.5 hover:border-[color:var(--c)]"
+                style={{ '--c': `var(--mk-${g})` }}
+              >
+                <span className="absolute inset-x-0 top-0 h-1" style={{ background: 'var(--c)' }} aria-hidden="true" />
+                <span className="glyph h-14 text-[2rem]" style={{ color: 'var(--c)' }}>{l.char}</span>
+                <span className="text-[11px] font-medium text-muted">{l.name}</span>
+              </Link>
+            </li>
+          )
+        })}
       </ul>
     </div>
   )

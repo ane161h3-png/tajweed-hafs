@@ -164,6 +164,33 @@ const ART = {
       <rect x="17" y="22" width="32" height="34" fill={`url(#${id}shine)`} opacity=".5" />
     </g>
   ),
+  // لوح خشبي (سبّورة الكتّاب) عليه حرف وطبشورة
+  teacher: (id) => (
+    <g>
+      <path d="M27 56l4-12M53 56l-4-12" stroke={`url(#${id}wood)`} strokeWidth="3" strokeLinecap="round" />
+      <rect x="16" y="14" width="48" height="32" rx="3" fill={`url(#${id}wood)`} />
+      <rect x="19.5" y="17.5" width="41" height="25" rx="1.5" fill="#1f4a3c" />
+      <rect x="19.5" y="17.5" width="41" height="25" rx="1.5" fill={`url(#${id}shine)`} opacity=".35" />
+      <text x="47" y="36" textAnchor="middle" fontSize="17" fontFamily="'Amiri Quran','Amiri',serif" fill="#f4efe2">بِ</text>
+      <path d="M24 25h10M24 30h7M24 35h9" stroke="#f4efe2" strokeOpacity=".55" strokeWidth="1.3" strokeLinecap="round" />
+      <rect x="30" y="44" width="9" height="2.6" rx="1.3" fill="#f4efe2" transform="rotate(-8 34 45)" />
+      <path d="M16 14h48" stroke={`url(#${id}gold)`} strokeWidth="1.4" />
+    </g>
+  ),
+  // ترس ذهبي بنقش ثماني
+  settings: (id) => (
+    <g>
+      <g transform="translate(40 34)">
+        {[0, 45, 90, 135, 180, 225, 270, 315].map((r) => (
+          <rect key={r} x="-4" y="-21" width="8" height="9" rx="1.5" fill={`url(#${id}gold)`} transform={`rotate(${r})`} />
+        ))}
+        <circle r="15" fill={`url(#${id}gold)`} />
+        <circle r="15" fill={`url(#${id}shine)`} />
+        <circle r="9.5" fill={`url(#${id}green)`} />
+        <path d="M0-6.5 1.9-1.9 6.5 0 1.9 1.9 0 6.5-1.9 1.9-6.5 0-1.9-1.9z" fill="#f3d58b" />
+      </g>
+    </g>
+  ),
   // ميزان ذهبي على كتاب
   masail: (id) => (
     <g>

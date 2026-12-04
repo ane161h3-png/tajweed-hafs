@@ -6,6 +6,7 @@ import { makeMatcher } from '../../lib/filter'
 import { openGlobalSearch } from '../search/GlobalSearch'
 import Icon from '../../components/Icon'
 import { completedLessons, lastVisit } from '../progress/progress'
+import { BannerProgress, ListGroup, ListRow, ResumeCard, SectionBanner } from '../../components/ui'
 
 /** الصفحة الرئيسية لقسم الأحكام: الأبواب بتقدّمها، والبحث في كل الدروس، وأكمل من آخر درس. */
 export default function AhkamHome() {
@@ -30,17 +31,11 @@ export default function AhkamHome() {
 
   return (
     <div>
-      <header className="mb-5 flex items-center gap-4">
-        <span className="grid size-14 place-items-center rounded-2xl bg-accent-soft text-accent">
-          <Icon name="ahkam" size={30} />
-        </span>
-        <div className="min-w-0 flex-1">
-          <h1 className="text-2xl font-bold">{section.title}</h1>
-          <p className="text-muted">برواية حفص عن عاصم من طريق الشاطبية · {arabicNumber(total)} درساً في {arabicNumber(section.subsections.length)} باباً</p>
-        </div>
-      </header>
+      <SectionBanner art="ahkam" title={section.title} description={`برواية حفص عن عاصم من طريق الشاطبية: ${arabicNumber(total)} درساً في ${arabicNumber(section.subsections.length)} باباً`}>
+        <BannerProgress done={doneCount} total={total} label="أنهيت" />
+      </SectionBanner>
 
-      <div className="mb-5 grid gap-3 sm:grid-cols-[minmax(0,1fr)_16rem]">
+      <div className="mb-5">
         <div className="relative">
           <label htmlFor="ahkam-search" className="sr-only">
             ابحث في الدروس
@@ -56,8 +51,9 @@ export default function AhkamHome() {
             }}
             autoComplete="off"
             placeholder="ابحث عن درس: الإخفاء، المد اللازم، القلقلة…"
-            className="w-full rounded-xl border border-line bg-surface px-4 py-3 outline-none focus:border-accent"
+            className="w-full rounded-2xl border border-line bg-surface py-3 pe-4 ps-11 shadow-[var(--shadow-1)] outline-none focus:border-accent"
           />
+          <Icon name="search" size={19} className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-muted" />
           {q.trim() && results.length === 0 && (
             <div className="absolute inset-x-0 top-full z-20 mt-1 rounded-xl border border-line bg-surface p-3 text-sm text-muted shadow-xl">
               لا درس بهذا الاسم.{' '}
@@ -79,57 +75,33 @@ export default function AhkamHome() {
             </ul>
           )}
         </div>
-        <div className="flex items-center gap-3 rounded-xl border border-line bg-surface px-4 py-2">
-          <div className="h-2 flex-1 rounded-full bg-surface-2">
-            <div className="h-2 rounded-full bg-accent" style={{ width: `${total ? (doneCount / total) * 100 : 0}%` }} />
-          </div>
-          <span className="text-sm tabular-nums text-muted">
-            {arabicNumber(doneCount)} / {arabicNumber(total)}
-          </span>
-        </div>
       </div>
 
       {lastLesson && (
-        <Link to={lastLesson.path} className="mb-5 flex items-center gap-3 rounded-2xl bg-accent px-5 py-3 text-accent-ink hover:brightness-110">
-          <Icon name="resume" />
-          <span>
-            <span className="block font-semibold">أكمل الدرس</span>
-            <span className="block text-sm opacity-85">{lastLesson.title}</span>
-          </span>
-        </Link>
+        <div className="mb-5">
+          <ResumeCard to={lastLesson.path} title="أكمل الدرس" subtitle={lastLesson.title} />
+        </div>
       )}
 
-      <ul className="grid gap-3 sm:grid-cols-2">
+      <ListGroup title="الأبواب">
         {section.subsections.map((sub, i) => {
           const list = lessons.filter((l) => l.section === sub.id)
           const d = list.filter((l) => done[l.id]).length
           const complete = list.length > 0 && d === list.length
           return (
-            <li key={sub.id}>
-              <Link
-                to={`/ahkam/${sub.id}`}
-                className="flex h-full items-center gap-4 rounded-xl border border-line bg-surface px-4 py-3.5 transition hover:border-accent/50 hover:bg-surface-2"
-              >
-                <span className={`grid size-10 shrink-0 place-items-center rounded-full text-sm font-semibold ${complete ? 'bg-accent text-accent-ink' : 'bg-surface-2 text-muted'}`}>
-                  {complete ? '✓' : arabicNumber(i + 1)}
+            <ListRow key={sub.id} to={`/ahkam/${sub.id}`} title={sub.title} index={i + 1} done={complete}>
+              <span className="mt-1.5 flex max-w-sm items-center gap-2">
+                <span className="h-1 flex-1 overflow-hidden rounded-full bg-surface-2">
+                  <span className="block h-full rounded-full bg-accent" style={{ width: `${list.length ? (d / list.length) * 100 : 0}%` }} />
                 </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block font-medium">{sub.title}</span>
-                  <span className="mt-1 flex items-center gap-2">
-                    <span className="h-1.5 flex-1 rounded-full bg-surface-2">
-                      <span className="block h-1.5 rounded-full bg-accent" style={{ width: `${list.length ? (d / list.length) * 100 : 0}%` }} />
-                    </span>
-                    <span className="text-xs tabular-nums text-muted">
-                      {arabicNumber(d)}/{arabicNumber(list.length)}
-                    </span>
-                  </span>
+                <span className="text-xs tabular-nums text-muted">
+                  {arabicNumber(d)}/{arabicNumber(list.length)}
                 </span>
-                <Icon name="chevron" size={18} className="text-muted" />
-              </Link>
-            </li>
+              </span>
+            </ListRow>
           )
         })}
-      </ul>
+      </ListGroup>
     </div>
   )
 }

@@ -1,43 +1,57 @@
-import { Link, useParams } from 'react-router'
+import { useParams } from 'react-router'
 import { findSection, subsectionPath } from '../data/sections'
-import Icon from '../components/Icon'
+import { ListGroup, ListRow, SectionBanner } from '../components/ui'
 import NotFound from './NotFound'
+
+// الأقسام التي أقسامها الفرعية مراحل متتالية تُرقَّم؛ البقية أدوات مستقلة تظهر بأيقونة القسم
+const ORDERED = new Set(['makharij', 'sifat', 'quiz', 'ahkam', 'masail'])
+
+// أيقونة لكل أداة في الأقسام غير المرتّبة
+const SUB_ICONS = {
+  'mushaf/surahs': 'list',
+  'mushaf/juz': 'layers',
+  'mushaf/pages': 'grid',
+  'mushaf/search': 'search',
+  'mushaf/bookmarks': 'star',
+  'listen/reciters': 'listen',
+  'listen/offline': 'download',
+  'teacher/share': 'share',
+  'teacher/card': 'qr',
+  'teacher/students': 'teacher',
+  'teacher/attendance': 'check',
+  'teacher/cards': 'print',
+  'settings/guide': 'guide',
+  'settings/display': 'type',
+  'settings/colors': 'palette',
+  'settings/audio': 'listen',
+  'settings/progress': 'chart',
+  'settings/notebook': 'notebook',
+  'settings/feedback': 'mail',
+  'settings/about': 'info',
+}
+export const subIcon = (sectionId, subId) => SUB_ICONS[`${sectionId}/${subId}`]
 
 export default function SectionPage({ sectionId }) {
   const params = useParams()
   const section = findSection(sectionId ?? params.sectionId)
   if (!section) return <NotFound />
+  const ordered = ORDERED.has(section.id)
 
   return (
     <div>
-      <header className="mb-6 flex items-center gap-4">
-        <span className="grid size-14 place-items-center rounded-2xl bg-accent-soft text-accent">
-          <Icon name={section.icon} size={30} />
-        </span>
-        <div>
-          <h1 className="text-2xl font-bold">{section.title}</h1>
-          <p className="text-muted">{section.description}</p>
-        </div>
-      </header>
-      <ul className="grid gap-3 sm:grid-cols-2">
+      <SectionBanner art={section.icon} title={section.title} description={section.description} />
+      <ListGroup>
         {section.subsections.map((sub, i) => (
-          <li key={sub.id}>
-            <Link
-              to={subsectionPath(section, sub)}
-              className="flex h-full items-center gap-4 rounded-xl border border-line bg-surface px-4 py-3.5 transition hover:border-accent/50 hover:bg-surface-2"
-            >
-              <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-surface-2 text-sm font-semibold tabular-nums text-muted">
-                {(i + 1).toLocaleString('ar-EG')}
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block font-medium">{sub.title}</span>
-                {sub.description && <span className="block text-sm text-muted">{sub.description}</span>}
-              </span>
-              <Icon name="chevron" size={18} className="text-muted" />
-            </Link>
-          </li>
+          <ListRow
+            key={sub.id}
+            to={subsectionPath(section, sub)}
+            title={sub.title}
+            desc={sub.description}
+            index={ordered ? i + 1 : undefined}
+            icon={ordered ? undefined : subIcon(section.id, sub.id) ?? section.icon}
+          />
         ))}
-      </ul>
+      </ListGroup>
     </div>
   )
 }

@@ -4,6 +4,7 @@ import { arabicNumber, useApi } from '../../lib/api'
 import FilterBox from '../../components/FilterBox'
 import { toAsciiDigits } from '../../lib/arabic'
 import { makeMatcher } from '../../lib/filter'
+import { StarNumber } from '../../components/ui'
 
 export function DataState({ loading, error }) {
   if (loading) return <p className="py-10 text-center text-muted">جارٍ التحميل…</p>
@@ -28,25 +29,22 @@ export function SurahList() {
   if (!data) return <DataState loading={loading} error={error} />
   return (
     <div>
-      <h1 className="mb-3 text-2xl font-bold">السور</h1>
+      <h1 className="mb-1 text-2xl font-bold">السور</h1>
+      <p className="mb-4 text-sm text-muted">مئة وأربع عشرة سورة بترتيب المصحف.</p>
       <FilterBox className="mb-4" value={q} onChange={setQ} placeholder="ابحث باسم السورة أو رقمها (مثال: يس، ٣٦، مكية)" label="تصفية السور" count={shown.length} total={data.length} />
       {shown.length === 0 && <p className="rounded-xl border border-dashed border-line p-6 text-center text-muted">لا توجد سورة بهذا الاسم.</p>}
-      <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+      <ul className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
         {shown.map((s) => (
           <li key={s.number}>
-            <Link
-              to={`/mushaf/surah/${s.number}`}
-              className="flex items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3 hover:border-accent/50 hover:bg-surface-2"
-            >
-              <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-accent-soft text-sm font-semibold text-accent">
-                {arabicNumber(s.number)}
-              </span>
+            <Link to={`/mushaf/surah/${s.number}`} className="tile-card">
+              <StarNumber n={s.number} />
               <span className="min-w-0 flex-1">
-                <span className="block font-medium">سورة {s.name}</span>
+                <span className="name-naskh block text-[1.2rem] font-bold">سورة {s.name}</span>
                 <span className="block text-xs text-muted">
-                  {s.revelation} · {arabicNumber(s.ayah_count)} آية · الجزء {arabicNumber(s.juz)}
+                  {arabicNumber(s.ayah_count)} آية، الجزء {arabicNumber(s.juz)}
                 </span>
               </span>
+              <span className={`shrink-0 rounded-full px-2 py-0.5 text-[0.7rem] font-semibold ${s.revelation === 'مكية' ? 'bg-gold/15 text-gold' : 'bg-accent-soft text-accent'}`}>{s.revelation}</span>
             </Link>
           </li>
         ))}
@@ -68,19 +66,18 @@ export function JuzList() {
   if (!data) return <DataState loading={loading} error={error} />
   return (
     <div>
-      <h1 className="mb-3 text-2xl font-bold">الأجزاء</h1>
+      <h1 className="mb-1 text-2xl font-bold">الأجزاء</h1>
+      <p className="mb-4 text-sm text-muted">ثلاثون جزءاً، ولكل جزء اسمه من أول كلماته وموضع بدايته.</p>
       <FilterBox className="mb-4" value={q} onChange={setQ} placeholder="رقم الجزء أو اسمه أو سورة بدايته (مثال: ٣٠، عم، البقرة)" label="تصفية الأجزاء" count={shown.length} total={data.length} />
       {shown.length === 0 && <p className="rounded-xl border border-dashed border-line p-6 text-center text-muted">لا يوجد جزء مطابق.</p>}
-      <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+      <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
         {shown.map((j) => (
           <li key={j.juz}>
-            <Link
-              to={`/mushaf/juz/${j.juz}`}
-              className="block rounded-xl border border-line bg-surface px-4 py-3 text-center hover:border-accent/50 hover:bg-surface-2"
-            >
-              <span className="block font-medium">الجزء {arabicNumber(j.juz)}</span>
+            <Link to={`/mushaf/juz/${j.juz}`} className="tile-card !flex-col !items-center !gap-1 text-center">
+              <StarNumber n={j.juz} />
+              <span className="name-naskh block text-lg font-bold">{JUZ_NAMES[j.juz]}</span>
               <span className="block text-xs text-muted">
-                {j.surah_name} {arabicNumber(j.ayah)}
+                يبدأ من {j.surah_name} {arabicNumber(j.ayah)}
               </span>
             </Link>
           </li>

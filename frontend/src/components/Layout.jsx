@@ -6,6 +6,7 @@ import { useSettings } from '../features/settings/SettingsContext'
 import { logActivity, rememberVisit } from '../features/progress/progress'
 import Breadcrumb, { CrumbProvider, useCrumbs } from './Breadcrumb'
 import Icon from './Icon'
+import TileArt from './TileArt'
 import PlayerBar from '../features/player/PlayerBar'
 import UpdateWatcher from './UpdateWatcher'
 import ErrorBoundary from './ErrorBoundary'
@@ -146,7 +147,7 @@ function MoreSheet({ open, onClose }) {
           >
             <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-line" />
             <div className="mb-2 flex items-center justify-between">
-              <h2 className="font-semibold">بقية الأقسام</h2>
+              <h2 className="text-lg font-bold">بقية الأقسام</h2>
               <div className="flex items-center">
                 <ThemeToggle />
                 <button
@@ -159,27 +160,37 @@ function MoreSheet({ open, onClose }) {
                 </button>
               </div>
             </div>
-            <ul className="space-y-4">
+            <ul className="grid grid-cols-4 gap-x-1 gap-y-3">
               {rest.map((s) => (
                 <li key={s.id}>
-                  <Link to={sectionPath(s)} onClick={onClose} className="flex items-center gap-2 py-1 font-semibold">
-                    <Icon name={s.icon} className="text-accent" /> {s.title}
+                  <Link to={sectionPath(s)} onClick={onClose} className="flex flex-col items-center gap-1.5 rounded-2xl p-1.5 text-center">
+                    <TileArt name={s.icon} className="size-[4.25rem] drop-shadow-sm" />
+                    <span className="text-[0.78rem] font-semibold leading-tight">{s.short ?? s.title}</span>
                   </Link>
-                  <div className="mt-1.5 flex flex-wrap gap-2">
-                    {s.subsections.map((sub) => (
-                      <Link
-                        key={sub.id}
-                        to={subsectionPath(s, sub)}
-                        onClick={onClose}
-                        className="rounded-full border border-line bg-surface-2 px-3 py-1.5 text-sm text-ink/85 hover:border-accent hover:text-accent"
-                      >
-                        {sub.title}
-                      </Link>
-                    ))}
-                  </div>
                 </li>
               ))}
             </ul>
+            {/* كل قسم فرعي بضغطة واحدة من «المزيد» */}
+            <div className="mt-5 space-y-4 border-t border-line pt-4">
+              {rest.map((s) => (
+                <section key={s.id} aria-label={s.title}>
+                  <h3 className="mb-1.5 text-sm font-semibold text-muted">{s.title}</h3>
+                  <ul className="flex flex-wrap gap-1.5">
+                    {s.subsections.map((sub) => (
+                      <li key={sub.id}>
+                        <Link
+                          to={subsectionPath(s, sub)}
+                          onClick={onClose}
+                          className="block rounded-full border border-line bg-surface-2 px-3 py-1.5 text-sm text-ink/85 hover:border-accent hover:text-accent"
+                        >
+                          {sub.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
           </motion.div>
         </>
       )}
@@ -195,13 +206,16 @@ function BottomNav() {
   useEffect(() => setMoreOpen(false), [pathname])
 
   const cell = (active) =>
-    `flex flex-1 flex-col items-center gap-0.5 pb-1.5 pt-2 text-[0.7rem] ${active ? 'text-accent font-semibold' : 'text-muted'}`
+    `group flex flex-1 flex-col items-center gap-1 pb-2 pt-2 text-[0.7rem] ${active ? 'text-accent font-semibold' : 'text-muted'}`
+  // الأيقونة داخل كبسولة تظهر للقسم المفتوح
+  const pill = (active) =>
+    `grid h-7 w-14 place-items-center rounded-full transition-colors ${active ? 'bg-accent-soft' : 'group-hover:bg-surface-2'}`
 
   return (
     <>
       <nav
         aria-label="التنقل السفلي"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-line/80 bg-surface/92 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_-18px_rgb(0_0_0/0.35)] backdrop-blur-md lg:hidden"
       >
         <ul className="mx-auto flex max-w-xl">
           {BOTTOM_NAV.map((id) => {
@@ -215,7 +229,9 @@ function BottomNav() {
                     aria-haspopup="dialog"
                     aria-expanded={moreOpen}
                   >
-                    <Icon name="more" />
+                    <span className={pill(inMore || moreOpen)}>
+                      <Icon name="more" />
+                    </span>
                     المزيد
                   </button>
                 </li>
@@ -228,7 +244,9 @@ function BottomNav() {
                   className={cell(activeId === id)}
                   aria-current={activeId === id ? 'page' : undefined}
                 >
-                  <Icon name={s.icon} />
+                  <span className={pill(activeId === id)}>
+                    <Icon name={s.icon} />
+                  </span>
                   {s.short ?? s.title}
                 </Link>
               </li>
@@ -282,7 +300,7 @@ export default function Layout() {
       <div className="flex min-h-dvh">
         <Sidebar />
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="flex items-center justify-between border-b border-line bg-surface px-4 py-3 lg:hidden">
+          <header className="flex items-center justify-between border-b border-line/80 bg-surface px-4 py-2.5 lg:hidden">
             <Brand />
             <div className="flex items-center">
               <SearchButton />
