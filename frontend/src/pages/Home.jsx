@@ -64,7 +64,7 @@ function Hero({ now }) {
       <div className="relative flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-sm text-white/70">{greeting(now.getHours())}</p>
-          <h1 className="text-2xl font-bold sm:text-3xl">رحلتك في التجويد</h1>
+          <h1 className="no-mark text-2xl font-bold sm:text-3xl">رحلتك في التجويد</h1>
           <p className="mt-0.5 text-sm text-white/75">
             {hijri}
             {hijri && greg && ' · '}

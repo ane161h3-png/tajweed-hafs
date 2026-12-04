@@ -82,6 +82,34 @@ main h1 {
   letter-spacing: -0.005em;
   text-wrap: balance;
 }
+/* علامة العنوان في الصفحات الداخلية: نجمة ثمانية ذهبية صغيرة قبل العنوان */
+main h1.text-2xl:not(.no-mark)::before {
+  content: '';
+  display: inline-block;
+  width: 0.62em;
+  height: 0.62em;
+  margin-inline-end: 0.4em;
+  vertical-align: 0.08em;
+  background: var(--gold);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Cpath d='M0-19 5.4-13 13.4-13.4 13-5.4 19 0 13 5.4 13.4 13.4 5.4 13 0 19-5.4 13-13.4 13.4-13 5.4-19 0-13-5.4-13.4-13.4-5.4-13z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Cpath d='M0-19 5.4-13 13.4-13.4 13-5.4 19 0 13 5.4 13.4 13.4 5.4 13 0 19-5.4 13-13.4 13.4-13 5.4-19 0-13-5.4-13.4-13.4-5.4-13z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ألوان المخارج العامة الخمسة: تُميّز الحروف في شبكتها */
+:root {
+  --mk-jawf: #8e6522;
+  --mk-halq: #b0533f;
+  --mk-lisan: #1f6f5c;
+  --mk-shafatan: #a0456b;
+  --mk-khayshum: #3d5f9c;
+}
+.dark {
+  --mk-jawf: #d4a75a;
+  --mk-halq: #e28a74;
+  --mk-lisan: #5fb7a0;
+  --mk-shafatan: #e086ab;
+  --mk-khayshum: #8eb0ea;
+}
 
 /* في طبقة components: أصناف الحجم والسطر (text-*, leading-*) على العنصر نفسه تتقدّم عليها */
 @layer components {
@@ -164,6 +192,28 @@ main h1 {
   .star-num.is-done svg rect {
     fill: var(--accent);
     stroke: var(--accent);
+  }
+
+  /* بطاقة في شبكة (سورة، جزء، حرف) */
+  .tile-card {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    height: 100%;
+    padding: 0.7rem 0.9rem;
+    border-radius: 1rem;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: var(--shadow-1);
+    transition: border-color 0.15s, background-color 0.15s;
+  }
+  .tile-card:hover {
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+    background: var(--row-hover);
+  }
+  .name-naskh {
+    font-family: 'Amiri Quran', 'Amiri', serif;
+    line-height: 1.6;
   }
 
   /* بطاقة «أكمل» */
