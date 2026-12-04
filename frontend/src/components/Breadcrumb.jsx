@@ -42,7 +42,7 @@ export function BackButton({ crumbs }) {
     <button
       type="button"
       onClick={back}
-      className="flex h-9 shrink-0 items-center gap-1 rounded-full border border-line bg-surface pe-3.5 ps-2 text-sm font-medium text-ink/85 transition hover:border-accent hover:text-accent"
+      className="flex h-9 shrink-0 items-center gap-1 rounded-full border border-line bg-surface pe-3.5 ps-2 text-sm font-semibold text-ink/85 shadow-[var(--shadow-1)] transition hover:border-accent hover:text-accent"
       aria-label="رجوع إلى الصفحة السابقة"
       title="رجوع"
     >
@@ -61,10 +61,10 @@ export default function Breadcrumb() {
   const { pathname } = useLocation()
   if (pathname === '/') return null
   return (
-    <div className="mb-5 flex items-center gap-3">
+    <div className="mb-4 flex items-center gap-3">
       <BackButton crumbs={crumbs} />
       {crumbs.length >= 2 && (
-        <nav aria-label="مسار التنقل" className="min-w-0 text-sm text-muted">
+        <nav aria-label="مسار التنقل" className="min-w-0 text-[0.82rem] text-muted">
           <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
             {crumbs.map((c, i) => {
               const last = i === crumbs.length - 1

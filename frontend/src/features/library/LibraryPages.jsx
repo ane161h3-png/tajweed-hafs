@@ -4,6 +4,7 @@ import { highlightParts } from '../../lib/filter'
 import { findSection } from '../../data/sections'
 import { arabicNumber } from '../../lib/api'
 import Icon from '../../components/Icon'
+import { ListGroup, ListRow, SectionBanner } from '../../components/ui'
 import NotFound from '../../pages/NotFound'
 import {
   COLLECTIONS,
@@ -42,35 +43,6 @@ function Loading({ error }) {
   return <p className="p-8 text-center text-muted">{error ? 'تعذّر تحميل النص. أعد المحاولة.' : 'جارٍ تحميل النص…'}</p>
 }
 
-function SectionHeader({ section, subtitle }) {
-  return (
-    <header className="mb-5 flex items-center gap-4">
-      <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-accent-soft text-accent">
-        <Icon name={section.icon} size={30} />
-      </span>
-      <div className="min-w-0">
-        <h1 className="text-2xl font-bold">{section.title}</h1>
-        <p className="text-muted">{subtitle ?? section.description}</p>
-      </div>
-    </header>
-  )
-}
-
-function CardLink({ to, title, desc, icon = 'chevron' }) {
-  return (
-    <Link
-      to={to}
-      className="flex h-full items-center gap-4 rounded-2xl border border-line bg-surface px-4 py-4 transition hover:border-accent/50 hover:bg-surface-2"
-    >
-      <span className="min-w-0 flex-1">
-        <span className="block text-lg font-semibold">{title}</span>
-        {desc && <span className="block text-sm text-muted">{desc}</span>}
-      </span>
-      <Icon name={icon} size={18} className="text-muted" />
-    </Link>
-  )
-}
-
 function BookmarkList({ section }) {
   const list = bookmarks().filter((b) => b.section === section)
   if (!list.length) return null
@@ -100,17 +72,13 @@ export function CollectionsHub({ sectionId }) {
   const others = sectionId === 'library' ? COLLECTIONS.filter((c) => c.id === 'sahifa') : []
   return (
     <div>
-      <SectionHeader section={section} />
-      <ul className="grid gap-3 sm:grid-cols-2">
+      <SectionBanner art={section.icon} title={section.title} description={section.description} />
+      <ListGroup>
         {[...own, ...others].map((c) => {
           const last = lastRead(c.id)
-          return (
-            <li key={c.id}>
-              <CardLink to={`/${c.section}/${c.id}`} title={c.title} desc={last ? `آخر قراءة: ${last.title}` : c.desc} />
-            </li>
-          )
+          return <ListRow key={c.id} to={`/${c.section}/${c.id}`} title={c.title} desc={last ? `آخر قراءة: ${last.title}` : c.desc} />
         })}
-      </ul>
+      </ListGroup>
       {sectionId === 'library' && (
         <p className="mt-4 rounded-xl border border-dashed border-line bg-surface p-4 text-sm text-muted">
           تُضاف كتب أخرى تباعاً بعد التحقق من نصوصها من مصادر موثوقة مفتوحة.

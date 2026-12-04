@@ -195,13 +195,16 @@ function BottomNav() {
   useEffect(() => setMoreOpen(false), [pathname])
 
   const cell = (active) =>
-    `flex flex-1 flex-col items-center gap-0.5 pb-1.5 pt-2 text-[0.7rem] ${active ? 'text-accent font-semibold' : 'text-muted'}`
+    `group flex flex-1 flex-col items-center gap-1 pb-2 pt-2 text-[0.7rem] ${active ? 'text-accent font-semibold' : 'text-muted'}`
+  // الأيقونة داخل كبسولة تظهر للقسم المفتوح
+  const pill = (active) =>
+    `grid h-7 w-14 place-items-center rounded-full transition-colors ${active ? 'bg-accent-soft' : 'group-hover:bg-surface-2'}`
 
   return (
     <>
       <nav
         aria-label="التنقل السفلي"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-line/80 bg-surface/92 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_-18px_rgb(0_0_0/0.35)] backdrop-blur-md lg:hidden"
       >
         <ul className="mx-auto flex max-w-xl">
           {BOTTOM_NAV.map((id) => {
@@ -215,7 +218,9 @@ function BottomNav() {
                     aria-haspopup="dialog"
                     aria-expanded={moreOpen}
                   >
-                    <Icon name="more" />
+                    <span className={pill(inMore || moreOpen)}>
+                      <Icon name="more" />
+                    </span>
                     المزيد
                   </button>
                 </li>
@@ -228,7 +233,9 @@ function BottomNav() {
                   className={cell(activeId === id)}
                   aria-current={activeId === id ? 'page' : undefined}
                 >
-                  <Icon name={s.icon} />
+                  <span className={pill(activeId === id)}>
+                    <Icon name={s.icon} />
+                  </span>
                   {s.short ?? s.title}
                 </Link>
               </li>
@@ -282,7 +289,7 @@ export default function Layout() {
       <div className="flex min-h-dvh">
         <Sidebar />
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="flex items-center justify-between border-b border-line bg-surface px-4 py-3 lg:hidden">
+          <header className="flex items-center justify-between border-b border-line/80 bg-surface px-4 py-2.5 lg:hidden">
             <Brand />
             <div className="flex items-center">
               <SearchButton />

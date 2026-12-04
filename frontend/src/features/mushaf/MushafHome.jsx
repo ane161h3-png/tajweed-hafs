@@ -7,26 +7,19 @@ import { useState } from 'react'
 import FilterBox from '../../components/FilterBox'
 import { makeMatcher } from '../../lib/filter'
 import { removeBookmark, useBookmarks, useLastRead } from './reading'
+import { ListGroup, ListRow, ResumeCard, SectionBanner } from '../../components/ui'
+import { subIcon } from '../../pages/SectionPage'
 
 function ContinueReading() {
   const raw = useLastRead()
   const last = raw ? JSON.parse(raw) : null
   if (!last) return null
   return (
-    <Link
+    <ResumeCard
       to={`/mushaf/surah/${last.surah}?at=${last.ayah}`}
-      className="flex items-center gap-4 rounded-2xl bg-accent px-5 py-4 text-accent-ink shadow-sm hover:brightness-110"
-    >
-      <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white/15">
-        <Icon name="resume" />
-      </span>
-      <span>
-        <span className="block font-semibold">أكمل القراءة</span>
-        <span className="block text-sm opacity-85">
-          سورة {last.surahName} · الآية {arabicNumber(last.ayah)}
-        </span>
-      </span>
-    </Link>
+      title="أكمل القراءة"
+      subtitle={`سورة ${last.surahName}، الآية ${arabicNumber(last.ayah)}`}
+    />
   )
 }
 
@@ -35,34 +28,18 @@ export default function MushafHome() {
   const section = findSection('mushaf')
   return (
     <div>
-      <header className="mb-5 flex items-center gap-4">
-        <span className="grid size-14 place-items-center rounded-2xl bg-accent-soft text-accent">
-          <Icon name="mushaf" size={30} />
-        </span>
-        <div>
-          <h1 className="text-2xl font-bold">المصحف</h1>
-          <p className="text-muted">{section.description}</p>
-        </div>
-      </header>
+      <SectionBanner art="mushaf" title="المصحف" description={section.description} />
       <div className="mb-5">
         <SearchBar />
       </div>
-      <div className="mb-6">
+      <div className="mb-5 empty:hidden">
         <ContinueReading />
       </div>
-      <ul className="grid gap-3 sm:grid-cols-2">
+      <ListGroup>
         {section.subsections.map((sub) => (
-          <li key={sub.id}>
-            <Link
-              to={subsectionPath(section, sub)}
-              className="flex h-full flex-col rounded-xl border border-line bg-surface px-4 py-3.5 hover:border-accent/50 hover:bg-surface-2"
-            >
-              <span className="font-medium">{sub.title}</span>
-              <span className="text-sm text-muted">{sub.description}</span>
-            </Link>
-          </li>
+          <ListRow key={sub.id} to={subsectionPath(section, sub)} title={sub.title} desc={sub.description} icon={subIcon('mushaf', sub.id)} />
         ))}
-      </ul>
+      </ListGroup>
     </div>
   )
 }
