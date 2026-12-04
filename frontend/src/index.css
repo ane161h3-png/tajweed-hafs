@@ -216,6 +216,43 @@ main h1.text-2xl:not(.no-mark)::before {
     line-height: 1.6;
   }
 
+  /* المسائل الشرعية: رقم المسألة في دائرة ذهبية والنص بجانبه */
+  .masail-list {
+    border-radius: 1.25rem;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: var(--shadow-1);
+  }
+  .masala {
+    display: flex;
+    gap: 0.85rem;
+    padding: 0.9rem 1rem;
+    line-height: 2;
+  }
+  .masala + .masala {
+    border-top: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+  }
+  .masala:target {
+    background: color-mix(in srgb, var(--gold) 9%, var(--surface));
+  }
+  .masala-num {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    min-width: 2.6rem;
+    height: 2.6rem;
+    padding-inline: 0.35rem;
+    margin-top: 0.15rem;
+    border-radius: 999px;
+    border: 1.3px solid color-mix(in srgb, var(--gold) 55%, transparent);
+    background: color-mix(in srgb, var(--gold) 9%, var(--surface));
+    color: var(--gold);
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
   /* بطاقة «أكمل» */
   .resume-card {
     display: flex;
